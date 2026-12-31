@@ -13,9 +13,13 @@
 // v3.6 - ChatWithThisName - 10/24/2019 - Add /rez silent on|off to allow the users to remove text output when recieving a rez. Updated help and showsettings
 // v3.7 - ChatWithThisName - 11/23/2019 - Add Rez datatype.
 // v3.9 - Jimbob & Sic - 04/01/2021 - Restore /rez delay functionality
+#ifdef HAILSTONE_BUILD
+#include "hailstone/MQCompat.h"
+#else
 #include <mq/Plugin.h>
 #include <chrono>
 #include <mq/imgui/ImGuiUtils.h>
+#endif
 
 PreSetup("MQ2Rez");
 PLUGIN_VERSION(3.10);
@@ -597,3 +601,7 @@ PLUGIN_API void OnPulse()
 		}
 	}
 }
+
+#ifdef HAILSTONE_BUILD
+#include "hailstone/Exports.h"
+#endif
